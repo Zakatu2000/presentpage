@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SoftUp - Превратите каждый диалог в прокачку навыков</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --background: #f9f9f9;
+            --card-bg: #ffffff;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        #hero {
+            padding: 150px 0 100px;
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .hero-content {
+            flex: 1;
+            animation: fadeInLeft 1s ease;
+        }
+
+        .hero-content h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-benefits {
+            margin-bottom: 30px;
+        }
+
+        .hero-benefits li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-benefits li i {
+            color: var(--secondary);
+            margin-right: 10px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-microtext {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            animation: fadeInRight 1s ease;
+        }
+
+        .bracelet-img {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            z-index: 2;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .bracelet-img::before {
+            content: '';
+            position: absolute;
+            width: 80%;
+            height: 80%;
+            border: 3px solid white;
+            border-radius: 50%;
+        }
+
+        .dashboard-img {
+            position: absolute;
+            width: 250px;
+            height: 180px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            padding: 15px;
+            color: var(--text);
+            z-index: 1;
+            animation: floatDashboard 6s ease-in-out infinite;
+        }
+
+        .dashboard-top {
+            top: 20%;
+            right: 10%;
+            animation-delay: 0.5s;
+        }
+
+        .dashboard-bottom {
+            bottom: 20%;
+            left: 10%;
+            animation-delay: 1s;
+        }
+
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .dashboard-bar {
+            height: 8px;
+            background-color: var(--secondary);
+            border-radius: 4px;
+            margin: 5px 0;
+        }
+
+        .dashboard-bar:nth-child(2) {
+            width: 80%;
+        }
+
+        .dashboard-bar:nth-child(3) {
+            width: 60%;
+        }
+
+        .dashboard-bar:nth-child(4) {
+            width: 90%;
+        }
+
+        /* Section Common Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 70px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: #666;
+        }
+
+        /* Problems Section */
+        #problems {
+            background-color: var(--card-bg);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .problem-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            align-items: flex-start;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .problem-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .problem-icon {
+            background-color: var(--light);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+            color: var(--accent);
+            font-size: 24px;
+        }
+
+        .problem-content h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* Solution Section */
+        .solution-container {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .solution-content {
+            flex: 1;
+        }
+
+        .solution-content p {
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .solution-points {
+            margin-bottom: 30px;
+        }
+
+        .solution-point {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .solution-point i {
+            color: var(--secondary);
+            margin-right: 15px;
+            font-size: 20px;
+            margin-top: 5px;
+        }
+
+        .solution-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .process-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .process-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100px;
+        }
+
+        .process-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 24px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+        }
+
+        .process-step:hover .process-icon {
+            transform: scale(1.1);
+            background-color: var(--primary);
+        }
+
+        .process-arrow {
+            flex: 1;
+            height: 2px;
+            background-color: var(--secondary);
+            position: relative;
+        }
+
+        .process-arrow::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid var(--secondary);
+            border-top: 6px solid transparent;
+            border-bottom: 6px solid transparent;
+        }
+
+        /* How It Works Section */
+        #how-it-works {
+            background-color: var(--light);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .step-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .step-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0 auto 20px;
+        }
+
+        .step-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Target Audience Section */
+        #target-audience {
+            background-color: var(--card-bg);
+        }
+
+        .audience-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .audience-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .audience-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .audience-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .audience-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-size: 32px;
+        }
+
+        .audience-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .audience-card ul {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .audience-card ul li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .audience-card ul li::before {
+            content: '•';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Benefits Section */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .benefit-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .benefit-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .benefit-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        .benefit-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Product Section */
+        #product {
+            background-color: var(--light);
+        }
+
+        .product-container {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .product-column {
+            flex: 1;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .product-column:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-column h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            text-align: center;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .product-column h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .product-features {
+            list-style: none;
+        }
+
+        .product-features li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .product-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Use Cases Section */
+        #use-cases {
+            background-color: var(--card-bg);
+        }
+
+        .use-cases-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .use-case-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .use-case-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .use-case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .use-case-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        .use-case-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background-color: var(--light);
+        }
+
+        .pricing-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .pricing-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            text-align: center;
+            position: relative;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .pricing-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--secondary);
+            transform: scale(1.05);
+        }
+
+        .pricing-card.featured:hover {
+            transform: scale(1.05) translateY(-10px);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .pricing-card h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .pricing-features {
+            list-style: none;
+            margin: 25px 0;
+            text-align: left;
+        }
+
+        .pricing-features li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .pricing-features li::before {
+            content: '✓';
+            color: var(--secondary);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        /* Implementation Section */
+        #implementation {
+            background-color: var(--card-bg);
+        }
+
+        .implementation-steps {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .implementation-steps::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            z-index: 1;
+        }
+
+        .implementation-step {
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            width: 25%;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .implementation-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .step-circle {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border: 3px solid var(--secondary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .implementation-step:hover .step-circle {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .implementation-step h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        /* FAQ Section */
+        #faq {
+            background-color: var(--light);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .faq-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faq-question {
+            background-color: white;
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .faq-question:hover {
+            background-color: var(--light);
+        }
+
+        .faq-question h4 {
+            margin: 0;
+            color: var(--primary);
+        }
+
+        .faq-answer {
+            background-color: white;
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+
+        .faq-answer.active {
+            padding: 20px;
+            max-height: 500px;
+        }
+
+        /* CTA Section */
+        #cta {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a2530 100%);
+            color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        #cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        #cta p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        .cta-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: rgba(255, 255, 255, 0.9);
+            font-size: 1rem;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .form-group {
+            flex: 1;
+        }
+
+        .form-note {
+            font-size: 0.9rem;
+            margin-top: 20px;
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 0;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .contact-info {
+            list-style: none;
+        }
+
+        .contact-info li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--secondary);
+            margin-top: 3px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+        /* Animations */
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-15px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatDashboard {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(2deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+            }
+            
+            .solution-container {
+                flex-direction: column;
+            }
+            
+            .product-container {
+                flex-direction: column;
+            }
+            
+            .problems-grid,
+            .steps-container,
+            .audience-cards,
+            .benefits-grid,
+            .use-cases-container,
+            .pricing-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .implementation-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .implementation-steps::before {
+                display: none;
+            }
+            
+            .implementation-step {
+                width: 100%;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+            }
+            
+            .problems-grid,
+            .steps-container,
+            .audience-cards,
+            .benefits-grid,
+            .use-cases-container,
+            .pricing-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            #cta h2 {
+                font-size: 2rem;
+            }
+            
+            .cta-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-chart-line"></i>
+                SoftUp
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#problems">Проблемы</a></li>
+                    <li><a href="#solution">Решение</a></li>
+                    <li><a href="#how-it-works">Как работает</a></li>
+                    <li><a href="#target-audience">Для кого</a></li>
+                    <li><a href="#benefits">Преимущества</a></li>
+                    <li><a href="#cta">Демо</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>Превратите каждый диалог в прокачку навыков</h1>
+                <p>Собирайте данные с реальных диалогов через браслет — анализируйте качество через AI — прокачивайте навыки команды системно</p>
+                
+                <ul class="hero-benefits">
+                    <li><i class="fas fa-check-circle"></i> Измеряйте навыки точно: индекс SOS по каждому диалогу и сотруднику</li>
+                    <li><i class="fas fa-check-circle"></i> Развивайте системно: персональные тренажёры на основе реальных ошибок</li>
+                    <li><i class="fas fa-check-circle"></i> Растите результаты: +47% качества диалогов, +62% конверсии</li>
+                </ul>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">Оставить заявку на пилот</button>
+                    <button class="btn btn-secondary">Посмотреть демо-интерфейс</button>
+                </div>
+                
+                <p class="hero-microtext">Пилотный запуск от 1–2 точек. Помогаем с настройкой и обучением команды.</p>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="bracelet-img">
+                    <i class="fas fa-microphone" style="color: white; font-size: 60px;"></i>
+                </div>
+                <div class="dashboard-img dashboard-top">
+                    <div class="dashboard-content">
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                    </div>
+                </div>
+                <div class="dashboard-img dashboard-bottom">
+                    <div class="dashboard-content">
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                        <div class="dashboard-bar"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему классические тренинги по мягким навыкам больше не работают</h2>
+                <p>Компания тратит деньги на обучение, но в данном случае мало что меняется. Руководитель видит цифры по продажам, но не понимает, что именно происходит в разговоре с клиентом — и где команда увеличивает деньги.</p>
+            </div>
+            
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="problem-content">
+                        <h3>Нельзя измерить навыки межличностного общения</h3>
+                        <p>Обучение проходит, но нет простых цифр: кто действительно вырос, а кто просто «посидел на тренинге».</p>
+                    </div>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="problem-content">
+                        <h3>Поведение не меняется</h3>
+                        <p>Через неделю после тренинга сотрудники возвращаются к привычным фразам и ошибкам.</p>
+                    </div>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="problem-content">
+                        <h3>Высокая текучесть и долгая адаптация</h3>
+                        <p>Новичкам сложно «поймать» нужный стиль общения. Руководитель вкладывает время и ресурсы, результат неочевиден.</p>
+                    </div>
+                </div>
+                
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <i class="fas fa-comment-slash"></i>
+                    </div>
+                    <div class="problem-content">
+                        <h3>Потери на уровне общения с клиентом</h3>
+                        <p>Клиенты уходят не из-за цены, а из-за неуверенности, хаотичных аргументов и проявления эмпатии — но это нигде не фиксируется.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution">
+        <div class="container">
+            <div class="section-title">
+                <h2>SoftUp — фиджитал-система развития softkills на собственных разговорах</h2>
+                <p>Мы использовали браслет и платформу искусственного интеллекта, чтобы наблюдать реальные диалоги с клиентами, анализировать их и превращать в понятные метрики и конкретные шаги развития.</p>
+            </div>
+            
+            <div class="solution-container">
+                <div class="solution-content">
+                    <div class="solution-points">
+                        <div class="solution-point">
+                            <i class="fas fa-broadcast-tower"></i>
+                            <div>
+                                <h3>Браслет фиксирует настоящий беспроводной</h3>
+                                <p>Сотрудник надевает легкий браслет, который записывает речь во время общения с клиентом.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="solution-point">
+                            <i class="fas fa-brain"></i>
+                            <div>
+                                <h3>ИИ анализирует качество общения</h3>
+                                <p>Уверенность, эмпатия, структура диалога, работа с возражениями, эмоциональный фон — всё складывается в индекс SQS.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="solution-point">
+                            <i class="fas fa-user-check"></i>
+                            <div>
+                                <h3>Сотрудник получает персональные рекомендации</h3>
+                                <p>В личном кабинете он видит свои сильные стороны, зоны роста и тренажёры, подобранные по его ошибке.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="solution-point">
+                            <i class="fas fa-chart-line"></i>
+                            <div>
+                                <h3>Руководитель управления развитием команды</h3>
+                                <p>Личный кабинет с метриками по людям и отделам, динамикой и предложениями по обучению.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary">Получить презентацию PDF</button>
+                </div>
+                
+                <div class="solution-visual">
+                    <div class="process-flow">
+                        <div class="process-step">
+                            <div class="process-icon">
+                                <i class="fas fa-microphone"></i>
+                            </div>
+                            <p>Браслет</p>
+                        </div>
+                        
+                        <div class="process-arrow"></div>
+                        
+                        <div class="process-step">
+                            <div class="process-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <p>Приложение</p>
+                        </div>
+                        
+                        <div class="process-arrow"></div>
+                        
+                        <div class="process-step">
+                            <div class="process-icon">
+                                <i class="fas fa-robot"></i>
+                            </div>
+                            <p>AI-аналитика</p>
+                        </div>
+                        
+                        <div class="process-arrow"></div>
+                        
+                        <div class="process-step">
+                            <div class="process-icon">
+                                <i class="fas fa-tachometer-alt"></i>
+                            </div>
+                            <p>Личный кабинет</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как работает SoftUp в вашей компании</h2>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h3>Сбор данных</h3>
+                    <p>Сотрудник работает как обычно. Браслет фиксирует речь во время диалога с клиентами и передает данные в приложение.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h3>Аналитика с помощью AI</h3>
+                    <p>Нейросеть измеряет структуру разговора, тон, долю речи, работу с возражениями и формирует индекс SQS для каждого диалога.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h3>Отчёты и обратная связь</h3>
+                    <p>Сотрудник видит расшифровку разговора с помощью клавиатуры сильных и проблемных моментов, краткие выводы и рекомендации.</p>
+                </div>
+                
+                <div class="step-card">
+                    <div class="step-number">4</div>
+                    <h3>Обучение и рост</h3>
+                    <p>На основе слабой стороны система предлагает тренеры и курсы. Руководитель видит, как меняются навыки и показатели.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Target Audience Section -->
+    <section id="target-audience">
+        <div class="container">
+            <div class="section-title">
+                <h2>Кому особенно подходит SoftUp</h2>
+                <p>Везде, где исход общения с клиентом зависит от того, как человек говорит, а не только от продукта</p>
+            </div>
+            
+            <div class="audience-cards">
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>Автодилеры и авторитейл</h3>
+                    <p>Менеджеры по продажам, кредитные консультанты, сотрудники trade-in.</p>
+                    <ul>
+                        <li>Уверенность, работа с совместной на цель и условия</li>
+                        <li>Умение доказать, клиента да тест-драйва и сделки</li>
+                    </ul>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>HoReCa и сервис</h3>
+                    <p>Официанты, бармены, администраторы, костюс.</p>
+                    <ul>
+                        <li>Скорость, доброжелательность</li>
+                        <li>Умение работать с жалобами и делать ненавязчивый аксеол</li>
+                    </ul>
+                </div>
+                
+                <div class="audience-card">
+                    <div class="audience-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Фронт-офис продаж и сервиса</h3>
+                    <p>Операторы колл-центра, росетши, службы поддержки.</p>
+                    <ul>
+                        <li>Структура разговора, управление эмоциями</li>
+                        <li>Умение не усугубить конфликт</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="benefits">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что вы реально реализовали с SoftUp</h2>
+            </div>
+            
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-ruler-combined"></i>
+                    </div>
+                    <h3>Измеримые мягкие навыки</h3>
+                    <p>Индекс SQS и профиль навыков по каждому сотруднику: уверенность, эмпатия, структура, возражения, активное слушание.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Рост продаж и конверсий</h3>
+                    <p>Больше сделок за счет качества связи: сотрудники лучше слышат клиента, аргументированно предлагают и доводят до следующего шага.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Быстрая адаптация новичков</h3>
+                    <p>Видно, где именно «провисает» новый сотрудник, и какие сценарии нужно потренировать, чтобы выйти на план.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                    <h3>Прозрачность для руководителя</h3>
+                    <p>Понятно, кто растёт, кто выгорает, а требует, кто внимания — на основе диалогов, а не ощущений.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Снижаются потери на уровне общения</h3>
+                    <p>Меньшее значение и «сливов» клиентов из-за неудачных формулировок, грубости или непостоянства структуры.</p>
+                </div>
+                
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Повышение лояльности сотрудников</h3>
+                    <p>Сотрудники видят свой прогресс, получают признание за улучшения и возможность карьерного роста.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Section -->
+    <section id="product">
+        <div class="container">
+            <div class="section-title">
+                <h2>Фиджитал-архитектура: браслет + AI-платформа</h2>
+            </div>
+            
+            <div class="product-container">
+                <div class="product-column">
+                    <h3>Браслет SoftUp</h3>
+                    <ul class="product-features">
+                        <li>Лёгкий, без экрана, не мешает от работы</li>
+                        <li>Фиксирует речь и параметры голоса во время отдельных диалогов</li>
+                        <li>Работает по Bluetooth со смартфоном, защищенная передача данных</li>
+                        <li>Вибросигналы для мягких подсказок в момент разговора</li>
+                        <li>Влагозащита, удобный ремешок, целый день на руке</li>
+                    </ul>
+                </div>
+                
+                <div class="product-column">
+                    <h3>Платформа SoftUp</h3>
+                    <ul class="product-features">
+                        <li>Личный кабинет сотрудников SQS и навыки, отчёты по разговорам, рекомендации «что улучшить», тренеры под слабые стороны</li>
+                        <li>Личный кабинет руководителя Дашборда по команде, сравнение сотрудников, динамика показателей, рекомендации по обучению</li>
+                        <li>Аналитика для бизнеса Срезы по подразделениям, точкам, роликам, каналам продаж</li>
+                    </ul>
+                    <button class="btn btn-primary" style="margin-top: 20px;">Посмотреть демо интерфейса</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section id="use-cases">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как SoftUp работает в разных сценариях</h2>
+            </div>
+            
+            <div class="use-cases-container">
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <i class="fas fa-car-side"></i>
+                    </div>
+                    <h3>Автосалон</h3>
+                    <p>Анализируемый, где менеджеры требуют от клиента: на презентациях, обсуждении цен, работе с кредитом. Помогаем выстроить структуру общения, повысить конверсию в тест-драйве и усовершенствовать.</p>
+                </div>
+                
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Ресторан</h3>
+                    <p>Смотрим, как официанты общаются с гостем: приветствие, презентация меню, работа с жалобами. Помогаем повысить средние чеки и снизить количество негативных отзывов.</p>
+                </div>
+                
+                <div class="use-case-card">
+                    <div class="use-case-icon">
+                        <i class="fas fa-phone-alt"></i>
+                    </div>
+                    <h3>Колл-центр</h3>
+                    <p>Анализируемая структура звонков, скорость состояния, эмоциональный фон. Помогаем сократить время обработки обращений и увеличить долю решаемых вопросов при первом контакте.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>С чего начать: пилотирование и масштабирование</h2>
+            </div>
+            
+            <div class="pricing-cards">
+                <div class="pricing-card">
+                    <h3>Пилотный запуск</h3>
+                    <p>От 1–2 точек/подразделений, ограниченный пул браслетов, детальная аналитика и общий отчёт по результатам.</p>
+                    <ul class="pricing-features">
+                        <li>1-2 точки/отдел</li>
+                        <li>Ограниченное количество браслетов</li>
+                        <li>Аналитика + отчёт</li>
+                        <li>Приспособление, чтобы «пощупать» и понять эффект</li>
+                    </ul>
+                    <button class="btn btn-primary">Узнать подробности</button>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Популярный</div>
+                    <h3>Тариф «Команда»</h3>
+                    <p>Для отдела продаж, сервиса или ресторана.</p>
+                    <ul class="pricing-features">
+                        <li>N браслетов</li>
+                        <li>Доступ к платформе</li>
+                        <li>Сопровождение и регулярные отчёты</li>
+                        <li>Базовая поддержка</li>
+                    </ul>
+                    <button class="btn btn-primary">Запросить расчёт</button>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>Тариф «Сеть/холдинг»</h3>
+                    <p>Для компаний с несколькими филиалами или брендами.</p>
+                    <ul class="pricing-features">
+                        <li>От X сотрудников</li>
+                        <li>Кастомная аналитика</li>
+                        <li>Профессионал, обучение HR</li>
+                        <li>Приоритетная поддержка</li>
+                    </ul>
+                    <button class="btn btn-primary">Обсудить условия</button>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn btn-primary">Запросить расчёт под вашу компанию</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Section -->
+    <section id="implementation">
+        <div class="container">
+            <div class="section-title">
+                <h2>Путь от идей до измеримых изменений</h2>
+            </div>
+            
+            <div class="implementation-steps">
+                <div class="implementation-step">
+                    <div class="step-circle">1</div>
+                    <h4>Диагностика задач</h4>
+                    <p>Разбираем вашу воронку, ролики и ключевые точки потерь.</p>
+                </div>
+                
+                <div class="implementation-step">
+                    <div class="step-circle">2</div>
+                    <h4>Пилотный запуск</h4>
+                    <p>Настраиваемые браслеты и платформу обучаем сотрудников и руководителей, запускаем пилота.</p>
+                </div>
+                
+                <div class="implementation-step">
+                    <div class="step-circle">3</div>
+                    <h4>Аналитика и выводы</h4>
+                    <p>Показываются, как изменились показатели SQS, навыков и бизнес-метрики.</p>
+                </div>
+                
+                <div class="implementation-step">
+                    <div class="step-circle">4</div>
+                    <h4>Масштабирование</h4>
+                    <p>Расширяем другие отделы и точки, добавляем дополнительные и дополнительные сценарии.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Частные вопросы</h2>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Это закономерно?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы соблюдаем требования по обработке медицинских данных. Сотрудники сообщили о записях, что компания устанавливает правила и уведомления в соответствии со своей политикой.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Сотрудники не будут против?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Мы фокусируемся на развитии, а не на «карательном контроле»: сотрудник видит свои результаты, рекомендации и прогресс, получает возможность расти и зарабатывать больше.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Нужны ли свои серверы?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>На старте достаточно облачной версии. По запросу можем обсудить гибридные варианты.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Сколько времени занимает запуск?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Первые результаты пилота можно увидеть уже через 4–6 недель после старта.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <h4>Можно ли интегрироваться с нашей CRM/телефонией?</h4>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Да, откройте к интеграциям. Пилоты могут начать без Европейского региона, а дальше двигаться к более плотной связке.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta">
+        <div class="container">
+            <h2>Готовы увидеть, как мягкие навыки влияют на ваши цифры?</h2>
+            <p>Оставьте заявку, и мы предложим пилота под ваш бизнес: автодилеры, HoReCa, сервис, фронт-офис продаж.</p>
+            
+            <div class="cta-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Ваше имя">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="company">Компания</label>
+                        <input type="text" id="company" class="form-control" placeholder="Название компании">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="position">Должность</label>
+                        <input type="text" id="position" class="form-control" placeholder="Ваша должность">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+7 (___) __-__-__">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" class="form-control" placeholder="your@email.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="comment">Комментарий / цель (необязательно)</label>
+                    <textarea id="comment" class="form-control" rows="3" placeholder="Расскажите о ваших задачах..."></textarea>
+                </div>
+                
+                <button class="btn btn-primary" style="width: 100%;">Оставить заявку</button>
+                
+                <p class="form-note">Никакого спама. Мы свяжемся, чтобы обсудить задачу и показать живой прототип.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>SoftUp</h4>
+                    <p>Превратите каждый диалог в прокачку навыков с помощью AI-браслета и платформы анализа разговоров.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-telegram"></i></a>
+                        <a href="#"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Главная</a></li>
+                        <li><a href="#problems">Проблемы</a></li>
+                        <li><a href="#solution">Решение</a></li>
+                        <li><a href="#how-it-works">Как работает</a></li>
+                        <li><a href="#target-audience">Для кого</a></li>
+                        <li><a href="#benefits">Преимущества</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>Контакты</h4>
+                    <ul class="contact-info">
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <span>pdeynarovich@mail.ru</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <span>+7 (910) 144-11-59</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 SoftUp. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('nav ul').style.display = 
+                document.querySelector('nav ul').style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const answer = question.nextElementSibling;
+                const isActive = answer.classList.contains('active');
+                
+                // Close all answers
+                document.querySelectorAll('.faq-answer').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // If the clicked question wasn't active, open it
+                if (!isActive) {
+                    answer.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        const animatedElements = document.querySelectorAll(
+            '.problem-card, .step-card, .audience-card, .benefit-card, ' +
+            '.use-case-card, .pricing-card, .implementation-step, .faq-item'
+        );
+
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    if (window.innerWidth <= 768) {
+                        document.querySelector('nav ul').style.display = 'none';
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
